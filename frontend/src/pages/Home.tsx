@@ -4,10 +4,10 @@ import { ArrowRight, Sparkles } from 'lucide-react'
 import { api, type Health, type PlatformMetrics, type ProjectSummary, type Template } from '../lib/api'
 
 const EXAMPLES = [
-  '做一个可经营的候补增长页：卖点 + 邮箱候补 + 本地转化漏斗',
-  '做一个 SaaS 三档定价页，带 Checkout 示意抽屉与本地订单',
-  '做一个轻量数字商品小店：购物车与下单示意',
-  '做一个深色风格待办清单，支持筛选和本地保存',
+  '做一个卖花的小店：按场景选花，有标价、购物车和订单查询',
+  '做一个票价计算器：输入单价和张数立刻出总价，能连续加多笔',
+  '做一个扫雷：打开就能玩，记下最好成绩',
+  '做一个短资讯页：三个栏目，点进一篇能读完的正文',
 ]
 
 export default function Home() {
