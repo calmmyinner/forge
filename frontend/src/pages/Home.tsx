@@ -66,17 +66,16 @@ export default function Home() {
         </nav>
 
         <header className="hero">
-          <h1>从一句话到可上线切片</h1>
+          <h1>输入想法，得到能点的产品</h1>
           <p>
-            ROOT AI Native 笔试 Demo。多智能体完成分析 → 架构 → 生成 → 审查 → 上线就绪；
-            即时预览与对话迭代。偏「可经营」最小闭环，而非玩具预览。数据持久化在本地。
+            说你要做什么。Forge 会拆开需求、写出可交互的页面，并在旁边打开预览。不用注册，刷新之后还在。
           </p>
 
           <div className="composer-card">
             <textarea
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              placeholder="描述你想构建的应用，例如：做一个带候补名单与转化漏斗的产品页…"
+              placeholder="例如：做一个咖啡店，首页能看到菜单，可以加购，也能订座"
               onKeyDown={(e) => {
                 if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') create()
               }}
@@ -87,7 +86,7 @@ export default function Home() {
               </span>
               <button className="btn btn-primary" disabled={busy || !prompt.trim()} onClick={() => create()}>
                 <Sparkles size={16} />
-                {busy ? '正在创建…' : '开始锻造'}
+                {busy ? '正在创建…' : '开始构建'}
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -101,7 +100,7 @@ export default function Home() {
             ))}
           </div>
           {busy ? (
-            <p style={{ color: 'var(--muted)', marginTop: 12 }}>已创建项目，正在进入工作台。首次生成大约 40–70 秒，请看五阶段进度。</p>
+            <p style={{ color: 'var(--muted)', marginTop: 12 }}>正在进入工作台。第一次生成大约需要一分钟，左边会逐步说明在做什么。</p>
           ) : null}
           {error ? <p style={{ color: 'var(--danger)', marginTop: 12 }}>{error}</p> : null}
         </header>
@@ -110,8 +109,8 @@ export default function Home() {
           <section className="section">
             <div className="section-head">
               <div>
-                <h2>平台观测</h2>
-                <p>流水线延迟 · 成功率 · LLM/离线模式 · 平均就绪分</p>
+                <h2>运行情况</h2>
+                <p>做了多少次、花了多久、有没有做成</p>
               </div>
             </div>
             <div className="metrics-strip">
@@ -152,8 +151,8 @@ export default function Home() {
         <section className="section">
           <div className="section-head">
             <div>
-              <h2>模板快速开始</h2>
-              <p>经营向模板优先 · 亦可选工具类场景</p>
+                <h2>也可以从这里开始</h2>
+                <p>点一张卡片，直接生成对应的页面</p>
             </div>
           </div>
           <div className="grid">
@@ -176,8 +175,8 @@ export default function Home() {
         <section className="section">
           <div className="section-head">
             <div>
-              <h2>最近项目</h2>
-              <p>SQLite 持久化 · 刷新不丢</p>
+                <h2>最近项目</h2>
+                <p>关了页面再打开，还在这里</p>
             </div>
           </div>
           <div className="project-list">

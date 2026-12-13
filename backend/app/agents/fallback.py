@@ -15,7 +15,7 @@ def detect_kind(prompt: str) -> str:
     rules = [
         ("waitlist", ["候补", "waitlist", "waiting list", "内测报名", "邮件名单"]),
         ("pricing", ["定价", "订阅", "pricing", "checkout", "套餐", "结账"]),
-        ("store", ["商店", "小店", "购物车", "商品", "store", "cart"]),
+        ("store", ["商店", "小店", "小铺", "购物车", "商品", "store", "cart", "咖啡", "点单", "菜单", "店铺", "奶茶"]),
         ("kanban", ["看板", "kanban", "卡片列"]),
         ("habit", ["习惯", "打卡", "habit"]),
         ("notes", ["笔记", "闪念", "note"]),

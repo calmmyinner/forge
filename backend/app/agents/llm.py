@@ -46,6 +46,7 @@ async def chat(
         "model": model or settings.openai_model,
         "messages": messages,
         "temperature": temperature,
+        "max_tokens": 8192,
     }
     if response_json:
         payload["response_format"] = {"type": "json_object"}
@@ -111,3 +112,15 @@ def extract_html(text: str) -> str:
                 f"<title>Generated App</title></head><body>{text}</body></html>"
             )
     return text.strip()
+
+
+def html_is_complete(html: str) -> bool:
+    """A runnable page has a body and some visible text. Truncated CSS-only output is not."""
+    low = html.lower()
+    if "<body" not in low or "</body>" not in low or "</html>" not in low:
+        return False
+    visible = re.sub(r"<style[\s\S]*?</style>", " ", html, flags=re.I)
+    visible = re.sub(r"<script[\s\S]*?</script>", " ", visible, flags=re.I)
+    visible = re.sub(r"<[^>]+>", " ", visible)
+    visible = re.sub(r"\s+", "", visible)
+    return len(visible) >= 4

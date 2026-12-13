@@ -441,21 +441,37 @@ h3,
 }
 
 .msg.user {
-  border-color: rgba(66, 103, 255, 0.35);
+  align-self: flex-end;
+  max-width: 92%;
+  background: #eef2ff;
+  border-color: transparent;
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  max-width: 96%;
+  background: var(--surface);
 }
 
 .msg.system,
 .msg.log {
   color: var(--muted);
   background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  font-size: 12px;
 }
 
-.msg .role {
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.suggest-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.suggest-row .chip {
+  font-size: 12px;
+  text-align: left;
 }
 
 .composer-mini {

@@ -271,9 +271,7 @@ window.forgeTrack('app_boot', { path: location.pathname });
 """
         if re.search(r"</body>", out, re.I):
             out = re.sub(r"</body>", snippet + "\n</body>", out, count=1, flags=re.I)
-        else:
-            out += snippet
-        applied.append("注入客户端事件缓冲 forge_events / forgeTrack")
+            applied.append("注入客户端事件缓冲 forge_events / forgeTrack")
 
     return out, applied
 

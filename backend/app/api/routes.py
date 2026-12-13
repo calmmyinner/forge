@@ -305,7 +305,7 @@ async def iterate_stream(project_id: str, body: IterateBody) -> EventSourceRespo
                     await project_service.add_message(
                         project_id,
                         "assistant",
-                        "迭代完成，预览已更新。",
+                        str(evt.get("message") or "已按你的意见更新预览。"),
                         {"kind": "iterated", "readiness": readiness, "metrics": run_metrics},
                     )
                     await project_service.record_run(
